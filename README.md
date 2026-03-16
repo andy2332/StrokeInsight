@@ -3,6 +3,8 @@
 
 # SD Card example (SDMMC)
 
+For Chinese documentation, see `README_zh.md`.
+
 (See the README.md file in the upper level 'examples' directory for more information about examples.)
 
 __WARNING:__ This example can potentially delete all data from your SD card (when formatting is enabled). Back up your data first before proceeding.
@@ -128,7 +130,7 @@ See [the document about pullup requirements](https://docs.espressif.com/projects
 
 Build the project and flash it to the board, then run monitor tool to view serial output:
 
-```
+```sh
 idf.py -p PORT flash monitor
 ```
 
@@ -143,7 +145,7 @@ See the Getting Started Guide for full steps to configure and use ESP-IDF to bui
 
 Here is an example console output. In this case a 128MB SDSC card was connected, and `EXAMPLE_FORMAT_IF_MOUNT_FAILED` menuconfig option enabled. Card was unformatted, so the initial mount has failed. Card was then partitioned, formatted, and mounted again.
 
-```
+```text
 I (336) example: Initializing SD card
 I (336) example: Using SDMMC peripheral
 I (336) gpio: GPIO[13]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
@@ -167,7 +169,7 @@ I (7396) example: Card unmounted
 
 ### Failure to download the example
 
-```
+```text
 Connecting........_____....._____....._____....._____....._____....._____....._____
 
 A fatal error occurred: Failed to connect to Espressif device: Invalid head of packet (0x34)
@@ -185,16 +187,17 @@ Connections between the card and the ESP32 are too long for the frequency used. 
 
 ### Failure to mount filesystem
 
-```
+```text
 example: Failed to mount filesystem. If you want the card to be formatted, set the EXAMPLE_FORMAT_IF_MOUNT_FAILED menuconfig option.
 ```
+
 The example will be able to mount only cards formatted using FAT32 filesystem. If the card is formatted as exFAT or some other filesystem, you have an option to format it in the example code. Enable the `EXAMPLE_FORMAT_IF_MOUNT_FAILED` menuconfig option, then build and flash the example.
 
 ### Debug SD connections and pullup strength
 
 > If the initialization of the SD card fails, initially follow the above options. If the issue persists, confirm the connection of pullups to the SD pins. To do this, enable the` Debug sd pin connections and pullup strength` option from menuconfig and rerun the code. This will provide the following result:
 
-```
+```text
 **** PIN recovery time ****
 
 PIN 14 CLK  10044 cycles
